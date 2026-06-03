@@ -1,52 +1,93 @@
-# React Student Scoreboard
+# NEXUS ACADEMY
 
-A premium, interactive student scoreboard built with React (Vite) and pure CSS. This application allows users to view, add, and dynamically update student scores, featuring a sleek "Academic Terminal" cyberpunk aesthetic with dynamic pass/fail indicators.
+A student performance dashboard built with React 19 and pure CSS.
 
-## 🎯 Features
+Track scores, analyze class performance, and manage student records — with a dark sci-fi interface designed entirely from scratch.
 
-- **Component-Based Architecture**: Built using clean, functional React components (`Header`, `StudentTable`, `StudentRow`, `AddStudentForm`).
-- **Dynamic State Management**: Centralized state handles adding new students and live score updates.
-- **Pass/Fail Logic**: Automatically calculates status (Pass >= 40, Fail < 40) and applies conditional styling.
-- **Real-time Statistics**: Calculates total students, passed students, and average score on the fly.
-- **Premium UI**: Styled completely from scratch using Pure CSS—no Tailwind or external libraries. Features custom neon text-shadows, grid backgrounds, and micro-animations.
+---
 
-## 🚀 Getting Started
+## Features
 
-### Prerequisites
+- **Student Management** — Add, edit, and delete students with real-time updates
+- **CSV Import/Export** — Paste bulk data or download ranked reports
+- **Analytics Dashboard** — Mean, median, pass rate, and grade distribution
+- **Data Visualization** — Animated SVG donut gauge and horizontal bar charts
+- **8-Tier Grading** — S, A+, A, B, C, D, E, F with unique colors per tier
+- **Search, Sort & Filter** — By name, score, or grade with pass/fail filtering
+- **Configurable Pass Threshold** — Adjust the pass mark dynamically
+- **Toast Notifications** — Success, error, info, and warning with auto-dismiss
+- **LocalStorage Persistence** — Data survives page refresh
+- **Live Clock** — Real-time HH:MM:SS display
+- **Responsive Layout** — Works across desktop, tablet, and mobile
 
-- Node.js (v16 or higher)
-- npm or yarn
+## Tech Stack
 
-### Installation
+| Tool | Purpose |
+|------|---------|
+| React 19 | UI framework |
+| Vite | Build tooling |
+| Pure CSS | All styling (1800+ lines) |
+| SVG | Charts and gauges |
+| LocalStorage | Data persistence |
 
-1. Clone the repository or navigate to the project directory:
-   ```bash
-   cd student-scoreboard
-   ```
+No Tailwind. No chart libraries. No animation frameworks. Everything from scratch.
 
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
+## Project Structure
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+```
+src/
+├── App.jsx                    # Main app — state, handlers, layout
+├── index.css                  # Design system (tokens, glass, animations)
+├── main.jsx                   # Entry point
+│
+├── components/
+│   ├── Header.jsx             # Branding, live clock, status chips, export
+│   ├── StatCards.jsx           # 6 animated KPI cards with count-up
+│   ├── PerformanceGauge.jsx   # SVG donut pass-rate gauge
+│   ├── PerformanceChart.jsx   # Grade distribution bar chart
+│   ├── SearchFilter.jsx       # Search, filter pills, sort, threshold
+│   ├── StudentTable.jsx       # Sortable data table
+│   ├── StudentRow.jsx         # Row with avatar, score bar, grade badge
+│   ├── AddStudentForm.jsx     # Manual entry + CSV import mode
+│   ├── Toast.jsx              # Notification system
+│   └── Footer.jsx             # Status bar
+│
+├── hooks/
+│   ├── useLocalStorage.js     # Persistent state hook
+│   └── useToast.js            # Notification queue hook
+│
+└── utils/
+    └── grades.js              # Grade tiers, stats, CSV parsing
+```
 
-4. Open your browser and visit the local server address (usually `http://localhost:5173` or `http://localhost:5175`).
+## Getting Started
 
-## 🛠️ Built With
+```bash
+# Clone the repo
+git clone https://github.com/your-username/student-scoreboard.git
 
-- **React** - UI framework (via Vite)
-- **JavaScript (JSX)** - Logic and component structure
-- **Pure CSS** - Custom styling and theming
+# Navigate to project
+cd student-scoreboard
 
-## 📝 Assignment Requirements Fulfilled
+# Install dependencies
+npm install
 
-- [x] Initialized using Vite
-- [x] Functional components only
-- [x] Pure CSS only (No Tailwind)
-- [x] Add Student functionality (clears upon submission)
-- [x] Update Score functionality dynamically updates UI
-- [x] Pass/Fail conditional rendering (Green for pass, Red for fail)
+# Start dev server
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Design Details
+
+The UI uses a layered approach to create depth:
+
+- **Background** — Animated aurora gradients with a fading grid pattern overlay
+- **Glass panels** — `backdrop-filter: blur(24px)` with pulsing glow and HUD corner brackets
+- **Typography** — Orbitron (display), Inter (body), JetBrains Mono (data)
+- **Animations** — Panel breathing, scan-line hover sweep, staggered row entrance, gradient text shimmer, gauge draw-in, bar chart growth
+- **Polish** — Film-grain noise texture, custom selection color, tabular-nums, hidden spinners, focus-visible rings, mobile touch feedback
+
+## License
+
+MIT
